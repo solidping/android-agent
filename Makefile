@@ -21,7 +21,7 @@ all: apk
 # Clones solidping at the tag, unless SOLIDPING_SRC points at an existing checkout.
 source:
 	@if [ ! -d "$(SOLIDPING_SRC)/server" ]; then \
-		git clone --depth 1 --branch v$(SOLIDPING_VERSION) https://github.com/fclairamb/solidping.git $(SOLIDPING_SRC); \
+		git clone --depth 1 --branch v$(SOLIDPING_VERSION) https://github.com/solidping/solidping.git $(SOLIDPING_SRC); \
 	fi
 
 agent: source $(ABIS)
