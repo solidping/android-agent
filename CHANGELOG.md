@@ -5,8 +5,8 @@
 
 ### Features
 
-* **deps:** update dependency solidping/solidping to v0.76.0 ([#47](https://github.com/solidping/android-agent/issues/47)) ([1d83691](https://github.com/solidping/android-agent/commit/1d83691a2eaf7cb7bfa6bd5832591cd0d8717750))
-* give the agent its own icon ([#48](https://github.com/solidping/android-agent/issues/48)) ([cba6460](https://github.com/solidping/android-agent/commit/cba6460e1ed51562d1a588842cb7862f8d4501a9))
+* the agent has its own icon, the SolidPing logo on navy with a blue location pin, so it no longer looks like the SolidPing app ([#48](https://github.com/solidping/android-agent/issues/48)) ([cba6460](https://github.com/solidping/android-agent/commit/cba6460e1ed51562d1a588842cb7862f8d4501a9))
+* the bundled SolidPing agent is now v0.76.0 ([#47](https://github.com/solidping/android-agent/issues/47)) ([1d83691](https://github.com/solidping/android-agent/commit/1d83691a2eaf7cb7bfa6bd5832591cd0d8717750))
 
 ## [0.9.0](https://github.com/solidping/android-agent/compare/v0.8.0...v0.9.0) (2026-12-22)
 
