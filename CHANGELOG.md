@@ -5,7 +5,7 @@
 
 ### Features
 
-* **deps:** update solidping to v0.75.0 from the solidping organization ([#45](https://github.com/solidping/android-agent/issues/45)) ([a6db860](https://github.com/solidping/android-agent/commit/a6db8606900cea29dbeb350618075c265368a871))
+* the bundled SolidPing agent is now v0.75.0 ([#45](https://github.com/solidping/android-agent/issues/45)) ([a6db860](https://github.com/solidping/android-agent/commit/a6db8606900cea29dbeb350618075c265368a871))
 
 ## [0.8.0](https://github.com/fclairamb/solidping-android-agent/compare/v0.7.0...v0.8.0) (2026-12-19)
 
