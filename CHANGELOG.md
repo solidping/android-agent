@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/solidping/android-agent/compare/v0.10.0...v0.11.0) (2026-12-24)
+
+
+### Features
+
+* the bundled SolidPing agent is now v0.78.0 ([#50](https://github.com/solidping/android-agent/issues/50), [#52](https://github.com/solidping/android-agent/issues/52)) ([0f606ae](https://github.com/solidping/android-agent/commit/0f606ae2aaadbb6bb4e6e704277987f03e97bf4d), [527adf9](https://github.com/solidping/android-agent/commit/527adf9f2b09d15024474c3a6462c3f12b94705b))
+
 ## [0.10.0](https://github.com/solidping/android-agent/compare/v0.9.0...v0.10.0) (2026-12-22)
 
 
