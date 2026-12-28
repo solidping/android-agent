@@ -16,14 +16,14 @@ Status: early. The plan is in [`specs/done/2026/12/2026-12-08-01-android-agent-a
    set its URL first in ⋮ → Settings.
 3. Disable battery optimisation when asked, and keep the phone plugged in.
 
-The agent is stopped from ⋮ → Stop agent. ⋮ → Settings holds the server URL, the agent name, the
-networks the checks may reach (`SP_AGENT_ALLOWED_NETWORKS`), the log level (`SP_LOG_LEVEL`) and the
-max idle delay (`SP_AGENT_MAX_IDLE`). Shaking the phone opens a bug report (screenshot, comment,
-logs), sent to the server's bug report API when it offers one, by email to support@solidping.io
-otherwise.
+A new agent reaches the internet only. To watch a local network, open ⋮ → Settings → "Networks the
+checks may reach" (`SP_AGENT_ALLOWED_NETWORKS`) and add the phone's Wi-Fi, all private networks, or
+single addresses and networks.
 
-A new agent reaches the internet only. To watch a local network, set "Allowed networks" to
-`public,private`, or to `public` and the network (`public,192.168.1.0/24`).
+The agent is stopped from ⋮ → Stop agent. ⋮ → Settings also holds the server URL, the agent name, the
+log level (`SP_LOG_LEVEL`) and the max idle delay (`SP_AGENT_MAX_IDLE`). Shaking the phone opens a
+bug report (screenshot, comment, logs), sent to the server's bug report API when it offers one,
+by email to support@solidping.io otherwise.
 
 ## Build
 

@@ -38,6 +38,12 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
+            android:name=".AllowedNetworksActivity"
+            android:exported="false"
+            android:parentActivityName=".SettingsActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".BugReportActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
