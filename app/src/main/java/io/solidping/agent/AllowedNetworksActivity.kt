@@ -35,8 +35,8 @@ class AllowedNetworksActivity : AppCompatActivity() {
         }
         binding.add.setOnClickListener { addTyped() }
         binding.network.setOnEditorActionListener { _, action, _ ->
-            if (action == EditorInfo.IME_ACTION_DONE) addTyped()
-            true
+            // Not handled once added: the keyboard then closes, which uncovers Save.
+            action == EditorInfo.IME_ACTION_DONE && !addTyped()
         }
         binding.network.doAfterTextChanged { binding.networkLayout.error = null }
         binding.legacyNote.isVisible = config.allowedNetworks == null && config.reachesEverythingByDefault

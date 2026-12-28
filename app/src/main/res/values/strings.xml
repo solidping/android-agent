@@ -41,7 +41,7 @@
     <string name="networks_field_hint">Such as 192.168.1.5 or 192.168.1.0/24</string>
     <string name="networks_add">Add</string>
     <string name="networks_remove">Remove %1$s</string>
-    <string name="networks_invalid">\"%1$s\" is not an IP address or a network. Names are not accepted.</string>
+    <string name="networks_invalid">\"%1$s\" is not a valid IP address or network, such as 192.168.1.5 or 192.168.1.0/24.</string>
     <string name="networks_nothing">Allow at least one thing.</string>
     <string name="networks_value">SP_AGENT_ALLOWED_NETWORKS=%1$s</string>
     <string name="networks_location_hint">Agents of one location share its checks: give them all the same choice.</string>
