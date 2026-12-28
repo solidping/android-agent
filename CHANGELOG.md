@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.0](https://github.com/solidping/android-agent/compare/v0.11.0...v0.12.0) (2026-12-28)
+
+
+### Features
+
+* a new "Allowed networks" setting chooses what the checks may reach: the internet, local networks, or specific ones such as `192.168.1.0/24`. An agent enrolled from now on reaches the internet only by default: to watch a local network, set it to `public,private` ([#55](https://github.com/solidping/android-agent/issues/55)) ([100b547](https://github.com/solidping/android-agent/commit/100b5476d535edd0600b723ff6f06a6510511b39))
+* the bundled SolidPing agent is now v0.79.0 ([#53](https://github.com/solidping/android-agent/issues/53), [#55](https://github.com/solidping/android-agent/issues/55)) ([3e11bc0](https://github.com/solidping/android-agent/commit/3e11bc0387e6b48232eb418a9fd9babb64dbb61e), [100b547](https://github.com/solidping/android-agent/commit/100b5476d535edd0600b723ff6f06a6510511b39))
+
 ## [0.11.0](https://github.com/solidping/android-agent/compare/v0.10.0...v0.11.0) (2026-12-24)
 
 
