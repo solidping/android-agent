@@ -20,6 +20,8 @@ DEADLINE_SECONDS=${DEADLINE_SECONDS:-300}
 ICMP_GRACE_SECONDS=${ICMP_GRACE_SECONDS:-45}
 # The store screenshots show it: CI sets a realistic one where it captures them.
 AGENT_NAME=${AGENT_NAME:-e2e-emulator}
+# A new agent reaches the internet only: allow the host, as a user does for a local network.
+ALLOWED_NETWORKS=${ALLOWED_NETWORKS:-public,10.0.2.2/32}
 
 log() { echo "== $*" >&2; }
 
@@ -60,7 +62,7 @@ adb logcat -v time -s SolidPingAgent:V > agent-logcat.txt &
 LOGCAT_PID=$!
 trap 'kill $LOGCAT_PID 2>/dev/null || true' EXIT
 timeout 120 adb shell am start -W -n io.solidping.agent/.MainActivity \
-  --es serverUrl "$AGENT_SERVER_URL" --es token "$ENROLL" --es name "$(printf %s "$AGENT_NAME" | sed 's/ /\\ /g')" --ez start true
+  --es serverUrl "$AGENT_SERVER_URL" --es token "$ENROLL" --es name "$(printf %s "$AGENT_NAME" | sed 's/ /\\ /g')" --es networks "$ALLOWED_NETWORKS" --ez start true
 
 log "wait for the agent to enroll"
 for _ in $(seq 60); do

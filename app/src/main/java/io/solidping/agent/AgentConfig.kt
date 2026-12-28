@@ -51,6 +51,13 @@ class AgentConfig(private val context: Context) {
             prefs.edit().apply { if (value.env == null) remove(KEY_MAX_IDLE) else putString(KEY_MAX_IDLE, value.env) }.apply()
         }
 
+    /** What the checks may reach ([AllowedNetworks]), or null for the agent's own default. */
+    var allowedNetworks: String?
+        get() = prefs.getString(KEY_ALLOWED_NETWORKS, null)
+        set(value) {
+            prefs.edit().apply { if (value == null) remove(KEY_ALLOWED_NETWORKS) else putString(KEY_ALLOWED_NETWORKS, value) }.apply()
+        }
+
     /** Whether the agent should run; read by the boot receiver. */
     var enabled: Boolean
         get() = prefs.getBoolean(KEY_ENABLED, false)
@@ -94,6 +101,7 @@ class AgentConfig(private val context: Context) {
             env["SP_AGENT_ALLOW_INSECURE_SERVER"] = "true"
         }
         maxIdle.env?.let { env["SP_AGENT_MAX_IDLE"] = it }
+        allowedNetworks?.let { env["SP_AGENT_ALLOWED_NETWORKS"] = it }
         if (!enrolled && enrollmentToken.isNotBlank()) {
             env["SP_AGENT_ENROLLMENT_TOKEN"] = enrollmentToken
         }
@@ -122,6 +130,7 @@ class AgentConfig(private val context: Context) {
         private const val KEY_PENDING_SERVER_URL = "pendingServerUrl"
         private const val KEY_LOG_LEVEL = "logLevel"
         private const val KEY_MAX_IDLE = "maxIdle"
+        private const val KEY_ALLOWED_NETWORKS = "allowedNetworks"
 
         fun defaultName(): String {
             val manufacturer = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
