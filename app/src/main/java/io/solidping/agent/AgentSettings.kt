@@ -1,8 +1,6 @@
 package io.solidping.agent
 
-import java.net.InetAddress
-
-// Pure logic of the settings screen (server, name, networks, log level, max idle delay), kept free of
+// Pure logic of the settings screen (server, name, log level, max idle delay), kept free of
 // Android classes so that JVM unit tests cover it (app/src/test).
 
 /** The agent's log level, passed as SP_LOG_LEVEL. */
@@ -36,55 +34,6 @@ enum class MaxIdle(val env: String?, val label: String, val seconds: Int) {
     companion object {
         fun fromEnv(value: String?): MaxIdle = entries.firstOrNull { it.env == value } ?: DEFAULT
     }
-}
-
-/**
- * What the agent's checks may reach, passed as SP_AGENT_ALLOWED_NETWORKS (solidping PR 1884):
- * "all", or a list of "public", "private" and networks. The agent refuses to start on an invalid
- * entry, so the settings screen refuses it first, with the agent's own rules.
- */
-object AllowedNetworks {
-    /** The typed value as the agent reads it, or null when empty (the agent's own default). */
-    fun normalize(typed: String): String? =
-        entries(typed).joinToString(",").ifEmpty { null }
-
-    /** The first entry the agent would refuse, or null when it accepts them all. */
-    fun invalidEntry(typed: String): String? {
-        val entries = entries(typed)
-        if (entries == listOf(ALL)) return null
-        return entries.firstOrNull { it != PUBLIC && it != PRIVATE && !isNetwork(it) }
-    }
-
-    private fun entries(typed: String): List<String> =
-        typed.lowercase().split(',', ' ', '\n', '\t').filter { it.isNotEmpty() }
-
-    /** An IPv4 or IPv6 network in CIDR form, without host bits: 192.168.1.0/24, fd00:1::/64. */
-    private fun isNetwork(entry: String): Boolean {
-        val address = entry.substringBefore('/')
-        val bits = entry.substringAfter('/', "").takeIf { BITS.matches(it) }?.toInt() ?: return false
-        val bytes = (if (':' in address) ipv6(address) else ipv4(address)) ?: return false
-        if (bits > bytes.size * 8) return false
-        return (bits until bytes.size * 8).none { bytes[it / 8].toInt() shr (7 - it % 8) and 1 == 1 }
-    }
-
-    private fun ipv4(address: String): ByteArray? {
-        val parts = address.split('.')
-        if (parts.size != 4 || parts.any { !BITS.matches(it) || it.toInt() > 255 }) return null
-        return ByteArray(4) { parts[it].toInt().toByte() }
-    }
-
-    /** The colon makes it a literal: never a DNS lookup. IPv4-mapped (4 bytes) is refused. */
-    private fun ipv6(address: String): ByteArray? {
-        if (!address.all { it in "0123456789abcdef:." }) return null
-        return runCatching { InetAddress.getByName(address).address }.getOrNull()?.takeIf { it.size == 16 }
-    }
-
-    private const val ALL = "all"
-    private const val PUBLIC = "public"
-    private const val PRIVATE = "private"
-
-    /** A number of up to three digits, without a leading zero. */
-    private val BITS = Regex("0|[1-9][0-9]{0,2}")
 }
 
 object AgentSettings {
@@ -125,18 +74,16 @@ object AgentSettings {
         savedName: String?,
         savedLevel: LogLevel,
         savedIdle: MaxIdle,
-        savedNetworks: String?,
         server: String,
         name: String?,
         level: LogLevel,
         idle: MaxIdle,
-        networks: String?,
     ): Change {
         val serverChanged = server != savedServer
         val pending = if (enrolled && serverChanged) server else null
         val effectiveServer = if (pending != null) savedServer else server
         val restart = name != savedName || level != savedLevel || idle != savedIdle ||
-            networks != savedNetworks || (serverChanged && pending == null)
+            (serverChanged && pending == null)
         return Change(effectiveServer, pending, restart)
     }
 }

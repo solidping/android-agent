@@ -94,22 +94,6 @@
             </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/allowedNetworksLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:hint="@string/allowed_networks"
-                app:helperText="@string/allowed_networks_hint"
-                app:placeholderText="public,192.168.1.0/24">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/allowedNetworks"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textNoSuggestions" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/logLevelLayout"
                 style="?attr/textInputFilledExposedDropdownMenuStyle"
                 android:layout_width="match_parent"
