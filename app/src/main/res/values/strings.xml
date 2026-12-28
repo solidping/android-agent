@@ -24,6 +24,9 @@
     <string name="cancel">Cancel</string>
     <string name="server_url_hint">Leave empty to use solidping.io</string>
     <string name="agent_name_hint">Empty uses the device name (%1$s)</string>
+    <string name="allowed_networks">Allowed networks</string>
+    <string name="allowed_networks_hint">What the checks may reach: public (the internet), private (local networks), networks such as 192.168.1.0/24, or all. Empty: the internet only, or everything until July 1, 2027 for an agent enrolled before SolidPing 0.79. Passed to the agent as SP_AGENT_ALLOWED_NETWORKS. A running agent restarts to apply it.</string>
+    <string name="allowed_networks_invalid">\"%1$s\" is not valid here. Use public, private or networks such as 192.168.1.0/24, separated by commas, or all on its own.</string>
     <string name="log_level">Log level</string>
     <string name="log_level_hint">Passed to the agent as SP_LOG_LEVEL. A running agent restarts to apply it.</string>
     <string name="max_idle">Max idle delay</string>

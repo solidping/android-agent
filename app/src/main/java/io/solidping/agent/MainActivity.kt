@@ -133,6 +133,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         extras.getString("serverUrl")?.let { config.serverUrl = it }
         extras.getString("token")?.let { config.enrollmentToken = it }
         extras.getString("name")?.let { config.customAgentName = it }
+        extras.getString("networks")?.let { config.allowedNetworks = AllowedNetworks.normalize(it) }
         binding.token.setText(config.enrollmentToken)
         if (extras.getBoolean("start") && config.startable) AgentService.start(this)
     }
