@@ -5,7 +5,7 @@
 
 ### Features
 
-* choose the networks the checks may reach on their own screen ([#56](https://github.com/solidping/android-agent/issues/56)) ([612734d](https://github.com/solidping/android-agent/commit/612734db430af20d29c1ef9e6261681bdef86209))
+* a new screen, Settings → "Networks the checks may reach", replaces the "Allowed networks" text field: switches for everything, the internet or all private networks, and a list of networks and devices, where one tap adds the phone's own network. An address typed as `192.168.1.5/24`, which stopped the agent at startup, is now corrected ([#56](https://github.com/solidping/android-agent/issues/56)) ([612734d](https://github.com/solidping/android-agent/commit/612734db430af20d29c1ef9e6261681bdef86209))
 
 ## [0.12.0](https://github.com/solidping/android-agent/compare/v0.11.0...v0.12.0) (2026-12-28)
 
