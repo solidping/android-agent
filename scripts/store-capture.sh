@@ -49,16 +49,55 @@ adb pull /sdcard/fgs-demo.mp4 "$OUT/fgs-demo.mp4" >/dev/null
 
 # Review shots (not store assets): the overflow menu, the reset confirmation and the setup form
 # it brings back. They come last because the reset ends the agent's identity.
-tap_text() { # tap the centre of the first node whose text or description is $1 (any case)
+tap_text() { # tap the centre of the first node whose text, description or resource id is $1 (any case)
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null
   local b
-  b=$(adb exec-out cat /sdcard/ui.xml | tr '>' '\n' | grep -iE "(text|content-desc)=\"$1\"" | head -1 \
+  b=$(adb exec-out cat /sdcard/ui.xml | tr '>' '\n' | grep -iE "(text|content-desc|resource-id)=\"$1\"" | head -1 \
     | sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p')
   [ -n "$b" ] || { log "no \"$1\" on screen"; return 1; }
   read -r x1 y1 x2 y2 <<<"$b"
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 mkdir -p "$OUT/review"
+
+# The allowed networks: the network of the e2e test, then the phone's own Wi-Fi and one address
+# added by hand (the agent wants 192.168.1.5/32), saved: the agent restarts with them.
+tap_text "More options"
+tap_text "Settings"
+shot review/08-settings-networks 2
+tap_text "Networks the checks may reach"
+shot review/09-networks 2
+tap_text "Remove 10.0.2.2"
+shot review/10-networks-suggestion 2
+tap_text "Add this Wi-Fi network (.*)"
+tap_text "io.solidping.agent:id/network"
+adb shell input text "192.168.1.300"
+tap_text "Add"
+shot review/11-networks-invalid 2
+adb shell input keyevent KEYCODE_MOVE_END
+for _ in $(seq 13); do adb shell input keyevent KEYCODE_DEL; done
+adb shell input text "192.168.1.5"
+tap_text "Add"
+shot review/12-networks-added 2
+adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 8)) 300
+sleep 1
+tap_text "Save"
+shot review/13-settings-after-save 2
+adb shell input keyevent KEYCODE_BACK
+shot review/14-agent-restarted 8
+# An agent enrolled before SolidPing 0.79, whose user never chose: no marker, no setting.
+adb shell am force-stop io.solidping.agent
+adb shell "run-as io.solidping.agent sed -i 's/\"lanRestricted\": *true/\"lanRestricted\":false/' files/agent-keys.json"
+adb shell "run-as io.solidping.agent sed -i '/allowedNetworks/d' shared_prefs/agent.xml"
+adb shell am start -W -n io.solidping.agent/.MainActivity >/dev/null
+tap_text "More options"
+tap_text "Settings"
+tap_text "Networks the checks may reach"
+shot review/15-networks-legacy 2
+adb shell input keyevent KEYCODE_BACK
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+
 tap_text "More options"
 shot review/04-menu 2
 tap_text "Reset identity"

@@ -1,11 +1,12 @@
 package io.solidping.agent
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import io.solidping.agent.databinding.ActivitySettingsBinding
 
-/** Server, agent name, allowed networks, log level and max idle delay: the agent's environment, behind the menu. */
+/** Server, agent name, log level and max idle delay: the agent's environment, behind the menu. */
 class SettingsActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySettingsBinding
     private lateinit var config: AgentConfig
@@ -24,7 +25,6 @@ class SettingsActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             binding.serverUrl.setText(config.pendingServerUrl ?: config.serverUrl)
             binding.agentName.setText(config.customAgentName.orEmpty())
-            binding.allowedNetworks.setText(config.allowedNetworks.orEmpty())
         }
         val device = AgentConfig.defaultName()
         binding.agentNameLayout.placeholderText = device
@@ -49,7 +49,16 @@ class SettingsActivity : AppCompatActivity() {
                 getString(R.string.pending_server_note, pending)
             else -> getString(R.string.enrolled_note, config.serverUrl)
         }
+        binding.allowedNetworks.setOnClickListener {
+            startActivity(Intent(this, AllowedNetworksActivity::class.java))
+        }
         binding.save.setOnClickListener { save() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Chosen and saved on its own screen.
+        binding.allowedNetworksSummary.text = config.effectiveNetworks.summary()
     }
 
     private fun renderIdleHelp() {
@@ -64,33 +73,22 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun save() {
-        val typedNetworks = binding.allowedNetworks.text.toString()
-        val invalid = AllowedNetworks.invalidEntry(typedNetworks)
-        binding.allowedNetworksLayout.error = invalid?.let { getString(R.string.allowed_networks_invalid, it) }
-        if (invalid != null) {
-            binding.allowedNetworks.requestFocus()
-            return
-        }
-        val networks = AllowedNetworks.normalize(typedNetworks)
         val change = AgentSettings.change(
             enrolled = config.enrolled,
             savedServer = config.serverUrl,
             savedName = config.customAgentName,
             savedLevel = config.logLevel,
             savedIdle = config.maxIdle,
-            savedNetworks = config.allowedNetworks,
             server = AgentSettings.serverUrl(binding.serverUrl.text.toString()),
             name = AgentSettings.agentName(binding.agentName.text.toString()),
             level = level,
             idle = idle,
-            networks = networks,
         )
         config.serverUrl = change.serverUrl
         config.pendingServerUrl = change.pendingServerUrl
         config.customAgentName = AgentSettings.agentName(binding.agentName.text.toString())
         config.logLevel = level
         config.maxIdle = idle
-        config.allowedNetworks = networks
 
         val running = AgentState.phase != AgentState.Phase.STOPPED
         val message = when {

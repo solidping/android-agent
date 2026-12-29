@@ -2,6 +2,7 @@ package io.solidping.agent
 
 import android.content.Context
 import android.os.Build
+import org.json.JSONObject
 import java.io.File
 
 /** What the user typed on the main and settings screens, kept in app-private preferences. */
@@ -51,12 +52,23 @@ class AgentConfig(private val context: Context) {
             prefs.edit().apply { if (value.env == null) remove(KEY_MAX_IDLE) else putString(KEY_MAX_IDLE, value.env) }.apply()
         }
 
-    /** What the checks may reach ([AllowedNetworks]), or null for the agent's own default. */
+    /** What the checks may reach ([AllowedNetworks.env]), or null while nobody chose. */
     var allowedNetworks: String?
         get() = prefs.getString(KEY_ALLOWED_NETWORKS, null)
         set(value) {
             prefs.edit().apply { if (value == null) remove(KEY_ALLOWED_NETWORKS) else putString(KEY_ALLOWED_NETWORKS, value) }.apply()
         }
+
+    /**
+     * Whether the agent, without a setting, reaches everything: it enrolled before SolidPing 0.79,
+     * so its keys lack the marker that 0.79 writes.
+     */
+    val reachesEverythingByDefault: Boolean
+        get() = enrolled && runCatching { !JSONObject(keysFile.readText()).optBoolean("lanRestricted") }.getOrDefault(false)
+
+    /** What the checks reach now: the choice, or the agent's own default. */
+    val effectiveNetworks: AllowedNetworks
+        get() = AllowedNetworks.fromEnv(allowedNetworks) ?: AllowedNetworks.default(reachesEverythingByDefault)
 
     /** Whether the agent should run; read by the boot receiver. */
     var enabled: Boolean

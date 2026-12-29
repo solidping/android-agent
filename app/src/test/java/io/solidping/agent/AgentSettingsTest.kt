@@ -46,8 +46,7 @@ class AgentSettingsTest {
         name: String? = null,
         level: LogLevel = LogLevel.INFO,
         idle: MaxIdle = MaxIdle.DEFAULT,
-        networks: String? = null,
-    ) = AgentSettings.change(enrolled, S, null, LogLevel.INFO, MaxIdle.DEFAULT, null, server, name, level, idle, networks)
+    ) = AgentSettings.change(enrolled, S, null, LogLevel.INFO, MaxIdle.DEFAULT, server, name, level, idle)
 
     @Test
     fun `nothing changed, nothing to restart`() {
@@ -70,35 +69,10 @@ class AgentSettingsTest {
     }
 
     @Test
-    fun `name, level, idle and network changes restart the agent`() {
+    fun `name, level and idle changes restart the agent`() {
         assertTrue(change(enrolled = true, name = "Office phone").restart)
         assertTrue(change(enrolled = true, level = LogLevel.DEBUG).restart)
         assertTrue(change(enrolled = true, idle = MaxIdle.FOUR_MINUTES).restart)
-        assertTrue(change(enrolled = true, networks = "all").restart)
-    }
-
-    @Test
-    fun `allowed networks are normalized for the agent`() {
-        assertNull(AllowedNetworks.normalize(" , "))
-        assertEquals("public,192.168.1.0/24", AllowedNetworks.normalize(" Public, 192.168.1.0/24 ,"))
-    }
-
-    @Test
-    fun `allowed networks the agent accepts`() {
-        for (ok in listOf("", "all", "public", "private", "public,private", "10.0.2.2/32", "0.0.0.0/0",
-            "192.168.1.0/24 fd00:1::/64", "::/0", "fe80::1/128")) {
-            assertNull(ok, AllowedNetworks.invalidEntry(ok))
-        }
-    }
-
-    @Test
-    fun `allowed networks the agent would refuse to start on`() {
-        for (bad in listOf("none", "192.168.1.10", "192.168.1.10/24", "192.168.1.0/33", "192.168.1.0/",
-            "192.168.01.0/24", "192.168.1.0/024", "256.0.0.0/8", "10.0.0/8", "fd00:1::1/64", "fd00::/129",
-            "::ffff:10.0.0.0/104", "fd00:::/64", "acme.example/24")) {
-            assertEquals(bad, AllowedNetworks.invalidEntry("public,$bad"))
-        }
-        assertEquals("all", AllowedNetworks.invalidEntry("public,all"))
     }
 
     private companion object {
