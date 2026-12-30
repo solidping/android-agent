@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/solidping/android-agent/compare/v0.13.0...v0.14.0) (2026-12-29)
+
+
+### Features
+
+* the bundled SolidPing agent is now v0.80.0: an HTTP or MQTT check can compare a timestamp in the answer with the time of the check (`$nowMs - 2h`), requested by [@matheusfenolio](https://github.com/matheusfenolio), and a JavaScript check can start a sub-check with a whole number in its settings, such as `port: 443` ([#59](https://github.com/solidping/android-agent/issues/59)) ([d2786b4](https://github.com/solidping/android-agent/commit/d2786b4dc016c9259fe317fc1187ee9fada24c3e))
+
 ## [0.13.0](https://github.com/solidping/android-agent/compare/v0.12.0...v0.13.0) (2026-12-29)
 
 
