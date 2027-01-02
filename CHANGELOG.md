@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/solidping/android-agent/compare/v0.14.0...v0.15.0) (2027-01-02)
+
+
+### Features
+
+* **deps:** update dependency solidping/solidping to v0.81.0 ([#61](https://github.com/solidping/android-agent/issues/61)) ([a530472](https://github.com/solidping/android-agent/commit/a53047203edf76bd11e42b245ac07b19833c7321))
+
 ## [0.14.0](https://github.com/solidping/android-agent/compare/v0.13.0...v0.14.0) (2026-12-29)
 
 
